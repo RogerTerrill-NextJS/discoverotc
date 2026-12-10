@@ -2,18 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
+import { siteLinks } from '@/components/SiteNavigation';
 
-const links = [
-  { label: 'Home', href: '/#home' },
-  { label: 'The Patch Wall', href: '/patch-wall' },
-  { label: 'Work With Us', href: '/#work-with-us' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@outsidethecockpit' },
-  { label: 'Instagram', href: 'https://www.instagram.com/outsidethecockpit/' },
-  { label: 'Patreon', href: 'https://www.patreon.com/c/OutsideTheCockpit' },
-  { label: 'Store', href: 'https://shop.discoverotc.com/' },
-];
-
-export default function MobileNavigation() {
+export default function MobileNavigation({ currentPage }: { currentPage?: string }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const container = useRef<HTMLDivElement>(null);
@@ -61,13 +52,14 @@ export default function MobileNavigation() {
 
       <nav id={menuId} aria-label='Mobile navigation' hidden={!open}
         className='absolute right-0 top-full mt-3 max-h-[calc(100dvh-8rem)] w-[min(18rem,calc(100vw-3rem))] overflow-y-auto rounded-xl border border-white/15 bg-slate-950 p-2 text-white shadow-2xl'>
-        {links.map(({ label, href }) => {
+        {siteLinks.map(({ label, href }) => {
           const external = href.startsWith('https://');
           return (
             <Link key={label} href={href} target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
+              aria-current={href === currentPage ? 'page' : undefined}
               onClick={() => setOpen(false)}
-              className='block rounded-md px-4 py-3 text-sm font-semibold hover:bg-slate-800'>
+              className='block rounded-md px-4 py-3 text-sm font-semibold hover:bg-slate-800 aria-[current=page]:bg-slate-800'>
               {label}{external && <span className='sr-only'> (opens in a new tab)</span>}
             </Link>
           );

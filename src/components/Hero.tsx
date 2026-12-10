@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import MobileNavigation from '@/components/MobileNavigation';
+import SiteNavigation from '@/components/SiteNavigation';
 
 export default function Hero() {
   return (
@@ -24,26 +25,9 @@ export default function Hero() {
           className='h-20 w-20 md:h-28 md:w-28'
         />
 
-        <nav className='hidden items-center gap-3 text-xs font-semibold text-white md:flex lg:gap-8 lg:text-sm'>
-          <Link href='/#home'>Home</Link>
-          <Link href='/patch-wall'>The Patch Wall</Link>
-          <Link href='/#work-with-us'>Work With Us</Link>
-          <a href='https://www.youtube.com/@outsidethecockpit' target='_blank'>
-            YouTube
-          </a>
-          <a
-            href='https://www.instagram.com/outsidethecockpit/'
-            target='_blank'
-          >
-            Instagram
-          </a>
-          <a href='https://www.patreon.com/c/OutsideTheCockpit' target='_blank'>
-            Patreon
-          </a>
-          <a href='https://shop.discoverotc.com/' target='_blank'>
-            Store
-          </a>
-        </nav>
+        <div className='pl-4 text-white'>
+          <SiteNavigation />
+        </div>
         <MobileNavigation />
       </header>
 

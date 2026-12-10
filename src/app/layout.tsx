@@ -29,7 +29,6 @@ export default function RootLayout({
   return (
     <html lang='en'>
       <head>
-        <title>Outside The Cockpit</title>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
           strategy='afterInteractive'
