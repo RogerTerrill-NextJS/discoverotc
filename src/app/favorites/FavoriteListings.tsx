@@ -25,10 +25,7 @@ export default function FavoriteListings({ favorites, failed }: { favorites: Fav
   return (
     <section id='favorites-picks' aria-labelledby='favorites-heading' className='px-6 py-8 md:px-12 md:py-10'>
       <div className='mx-auto max-w-6xl'>
-        <div className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1'>
-          <h2 id='favorites-heading' className='text-2xl font-bold tracking-tight md:text-3xl'>Browse our favorites</h2>
-          {favorites.length > 0 && <p className='text-xs text-slate-600'>Sample listings</p>}
-        </div>
+        <h2 id='favorites-heading' className='text-2xl font-bold tracking-tight md:text-3xl'>Browse our favorites</h2>
 
         {favorites.length > 0 && <div role='group' aria-label='Filter favorites by category' className='my-4 flex flex-wrap gap-2'>
           {filters.map(({ category, label }) => (
