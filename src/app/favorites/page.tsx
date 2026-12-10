@@ -21,16 +21,18 @@ export default async function FavoritesPage() {
       <Header currentPage='/favorites' />
 
       <main>
-        <section aria-labelledby='favorites-title' className='relative isolate flex min-h-80 items-center overflow-hidden bg-slate-950 px-6 py-12 text-white md:min-h-96 md:px-12'>
-          <Image
-            src={heroImage}
-            alt=''
-            fill
-            preload
-            sizes='100vw'
-            className='-z-20 object-cover object-[64%_55%]'
-          />
-          <div aria-hidden='true' className='absolute inset-0 -z-10 bg-linear-to-r from-slate-950/95 via-slate-950/80 to-slate-950/55 md:via-slate-950/60 md:to-slate-950/10' />
+        <section aria-labelledby='favorites-title' className='relative isolate flex min-h-100 items-start overflow-hidden bg-slate-950 px-6 py-10 text-white md:min-h-[max(24rem,22vw)] md:items-center md:px-12 md:py-12'>
+          <div className='absolute inset-x-0 top-32 bottom-0 -z-20 md:inset-0'>
+            <Image
+              src={heroImage}
+              alt=''
+              fill
+              preload
+              sizes='100vw'
+              className='object-cover object-[center_60%]'
+            />
+          </div>
+          <div aria-hidden='true' className='absolute inset-0 -z-10 bg-linear-to-b from-slate-950 from-34% via-slate-950/80 via-54% to-slate-950/5 md:bg-linear-to-r md:from-slate-950/95 md:from-0% md:via-slate-950/60 md:via-50% md:to-slate-950/10' />
           <div className='mx-auto w-full max-w-6xl'>
             <h1 id='favorites-title' className='text-5xl font-bold tracking-tight md:text-7xl'>Our Favorites</h1>
             <p className='mt-4 max-w-sm text-base leading-relaxed text-blue-50 md:text-lg'>
