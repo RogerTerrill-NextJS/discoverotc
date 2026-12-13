@@ -3,11 +3,11 @@ import { createSupabaseReadonlyClient } from '@/lib/supabaseReadOnly';
 
 export type Favorite = {
   id: string;
-  favorite_type: 'clubs' | 'cfis' | 'museums' | 'restaurants';
+  favorite_type: 'clubs' | 'cfis' | 'museums' | 'restaurants' | 'websites';
   name: string;
   airport: string | null;
-  city: string;
-  state: string;
+  city: string | null;
+  state: string | null;
   url: string | null;
   why_we_love_it: string;
 };

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AcademicCapIcon, BuildingLibraryIcon, PaperAirplaneIcon, CakeIcon } from '@heroicons/react/24/outline';
+import { AcademicCapIcon, BuildingLibraryIcon, PaperAirplaneIcon, CakeIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
 import type { Favorite } from '@/lib/favorites';
 
 const categories = {
@@ -9,6 +9,7 @@ const categories = {
   cfis: { filterLabel: 'CFIs', cardLabel: 'Flight Instructor', Icon: AcademicCapIcon },
   museums: { filterLabel: 'Museums', cardLabel: 'Aviation Museum', Icon: BuildingLibraryIcon },
   restaurants: { filterLabel: 'Airport Restaurants', cardLabel: 'Airport Restaurant', Icon: CakeIcon },
+  websites: { filterLabel: 'Websites', cardLabel: 'Website', Icon: GlobeAltIcon },
 } satisfies Record<Favorite['favorite_type'], { filterLabel: string; cardLabel: string; Icon: typeof AcademicCapIcon }>;
 
 type Category = keyof typeof categories;
@@ -64,17 +65,19 @@ export default function FavoriteListings({ favorites, failed }: { favorites: Fav
                   <span className='text-xs font-bold tracking-wide uppercase'>{cardLabel}</span>
                 </div>
                 <h3 className='text-xl font-bold tracking-tight'>{name}</h3>
-                <p className='mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-600'>
-                  {airport && <span className='rounded-sm bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-bold text-slate-800'>{airport}</span>}
-                  {`${city}, ${state}`}
-                </p>
+                {favorite_type !== 'websites' && (
+                  <p className='mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-600'>
+                    {airport && <span className='rounded-sm bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-bold text-slate-800'>{airport}</span>}
+                    {`${city}, ${state}`}
+                  </p>
+                )}
                 <p className='mt-3 border-t border-slate-100 pt-2.5 text-sm leading-relaxed text-slate-600'>
                   <strong className='block text-slate-900'>Why we love it</strong>
                   {why_we_love_it}
                 </p>
                 {url && (
                   <a href={url} target='_blank' rel='noopener noreferrer' className='mt-3 inline-flex gap-1.5 rounded-sm text-sm font-semibold text-blue-700 underline-offset-4 hover:underline'>
-                    Visit website or social profile<span className='sr-only'> for {name} (opens in a new tab)</span> <span aria-hidden='true'>↗</span>
+                    {favorite_type === 'websites' ? 'Visit website' : 'Visit website or social profile'}<span className='sr-only'> for {name} (opens in a new tab)</span> <span aria-hidden='true'>↗</span>
                   </a>
                 )}
               </article>

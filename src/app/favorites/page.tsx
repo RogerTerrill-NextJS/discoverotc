@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Our Favorites | Outside the Cockpit',
-  description: 'Browse Outside the Cockpit’s favorite flying clubs, flight instructors, aviation museums, and airport restaurants.',
+  description: 'Browse Outside the Cockpit’s favorite flying clubs, flight instructors, aviation museums, airport restaurants, and websites.',
 };
 
 export default async function FavoritesPage() {
@@ -36,7 +36,7 @@ export default async function FavoritesPage() {
           <div className='mx-auto w-full max-w-6xl'>
             <h1 id='favorites-title' className='text-5xl font-bold tracking-tight md:text-7xl'>Our Favorites</h1>
             <p className='mt-4 max-w-sm text-base leading-relaxed text-blue-50 md:text-lg'>
-              Flying clubs, flight instructors, aviation museums, and airport restaurants we’d send a friend to.
+              Flying clubs, flight instructors, aviation museums, airport restaurants, and websites we’d send a friend to.
             </p>
             <a href='#favorites-picks' className='mt-6 inline-flex min-h-11 items-center gap-3 rounded-md bg-blue-600 px-4 py-2 text-sm font-bold hover:bg-blue-700 focus-visible:outline-white'>
               Explore our picks <span aria-hidden='true'>↓</span>
